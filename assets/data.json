@@ -2,11 +2,20 @@
   "synced": "2026-12-15",
   "github": {
     "created": "2019-12-06",
-    "publicRepos": 12,
-    "ownRepos": 3,
+    "publicRepos": 13,
+    "ownRepos": 4,
     "stars": 5,
     "followers": 12,
-    "languages": [],
+    "languages": [
+      [
+        "JavaScript",
+        45920
+      ],
+      [
+        "Makefile",
+        2388
+      ]
+    ],
     "days": {
       "2026-07-14": 2,
       "2026-07-15": 9,
@@ -26,7 +35,7 @@
       "2026-12-04": 3,
       "2026-12-11": 4,
       "2026-12-12": 1,
-      "2026-12-15": 6
+      "2026-12-15": 8
     },
     "featured": [
       {
