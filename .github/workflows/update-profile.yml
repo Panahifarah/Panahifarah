@@ -1,0 +1,75 @@
+name: update-profile
+
+# Regenerates README.md and assets/ from profile.json and public API data.
+# Security posture:
+#   - only the built-in GITHUB_TOKEN, no personal access token or other secret;
+#   - default permissions are none, the job gets contents: write to commit;
+#   - no pull_request / pull_request_target triggers, so untrusted code never runs here;
+#   - third-party actions pinned to full commit SHAs;
+#   - the generator has no dependencies and refuses SVGs with scripts or external links.
+# Commits pushed with GITHUB_TOKEN do not trigger new workflow runs, so this cannot loop.
+
+on:
+  schedule:
+    - cron: "47 23 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "profile.json"
+      - "scripts/**"
+      - "Makefile"
+      - ".github/workflows/update-profile.yml"
+
+permissions: {}
+
+concurrency:
+  group: update-profile
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Preflight (Gitea reachability)
+        run: |
+          if ! node -e "fetch('https://src.panahifar.ir/api/v1/version', {signal: AbortSignal.timeout(15000)}).then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"; then
+            echo "::warning::src.panahifar.ir is unreachable from this runner - the Gitea panel keeps its last good data."
+          fi
+
+      - name: Generate README and assets
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: make generate
+
+      - name: Validate output
+        run: make check
+
+      - name: Commit and push changes
+        env:
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          set -eu
+          git add README.md assets
+          if git diff --cached --quiet; then
+            echo "profile unchanged - nothing to commit"
+            exit 0
+          fi
+          git commit -m "chore(profile): regenerate README and assets"
+          # A push to main may land while this job runs: rebase once and retry.
+          if ! git push; then
+            git pull --rebase
+            git push
+          fi

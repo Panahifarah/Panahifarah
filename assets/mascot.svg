@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="220" viewBox="0 0 200 220" xml:space="preserve" role="img" aria-label="An original chibi companion in an Arch-peaked hoodie (unofficial)">
+<title>An original chibi companion in an Arch-peaked hoodie (unofficial)</title>
+<style>
+text{font-family:'JetBrainsMono Nerd Font','JetBrains Mono',ui-monospace,'Cascadia Code',SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono','Liberation Mono',monospace;white-space:pre;}
+.b{font-weight:700;}
+.bob{animation:bob 4.5s ease-in-out infinite;}
+@keyframes bob{50%{transform:translateY(-3px);}}
+.blink{transform-box:fill-box;transform-origin:center;animation:blink-eye 6s infinite;}
+@keyframes blink-eye{0%,93%,100%{transform:scaleY(1);}96%{transform:scaleY(0.08);}}
+.spark{transform-box:fill-box;transform-origin:center;animation:spark 3s ease-in-out infinite;}
+@keyframes spark{50%{opacity:0.25;transform:scale(0.7);}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;}}
+</style>
+<defs><linearGradient id="iris" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#74c7ec"/><stop offset="0.55" stop-color="#89b4fa"/><stop offset="1" stop-color="#b4befe"/></linearGradient></defs><g transform="translate(0 0) scale(1)">
+<ellipse cx="100" cy="211" rx="50" ry="6" fill="#11111b" opacity="0.6"/>
+<g class="bob">
+<path d="M56 198C56 172 70 152 100 150C130 152 144 172 144 198Q144 206 136 206H64Q56 206 56 198Z" fill="#89b4fa" stroke="#12121d" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64 206Q60 186 72 168" fill="none" stroke="#6b8ac1" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+<ellipse cx="62" cy="186" rx="10" ry="14" transform="rotate(18 62 186)" fill="#89b4fa" stroke="#12121d" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="138" cy="186" rx="10" ry="14" transform="rotate(-18 138 186)" fill="#89b4fa" stroke="#12121d" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="58" cy="198" r="5.5" fill="#f5e0dc" stroke="#12121d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="142" cy="198" r="5.5" fill="#f5e0dc" stroke="#12121d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M100 170L109 189Q100 184 91 189Z" fill="#cdd6f4" opacity="0.92"/>
+<path d="M90 156L88 178M110 156L112 178" stroke="#b4befe" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="88" cy="180" r="2.6" fill="#b4befe"/><circle cx="112" cy="180" r="2.6" fill="#b4befe"/>
+<path d="M100 10C110 36 124 62 146 86C170 110 184 128 182 148C178 166 142 176 100 176C58 176 22 166 18 148C16 128 30 110 54 86C76 62 90 36 100 10Z" fill="#89b4fa" stroke="#12121d" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M96 26C90 46 78 66 58 88" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="4" stroke-linecap="round"/>
+<path d="M48 132C48 100 72 76 100 74C128 76 152 100 152 132C152 154 130 166 100 166C70 166 48 154 48 132Z" fill="#374562"/>
+<path d="M54 130C54 100 74 83 100 82C126 83 146 100 146 130C146 144 143 153 138 160H62C57 153 54 144 54 130Z" fill="#42455f"/>
+<path d="M62 114C62 94 78 87 100 87C122 87 138 94 138 114C138 138 122 154 100 154C78 154 62 138 62 114Z" fill="#f5e0dc" stroke="#12121d" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M57 112C57 92 76 81 100 81C124 81 143 92 143 112C138 104 133 99 127 98L122 101C118 96 112 94 106 94L100 99C96 95 90 94 84 96L79 101C73 98 66 100 57 112Z" fill="#42455f" stroke="#12121d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M76 92C84 86 94 84 104 85" fill="none" stroke="#767ca8" stroke-width="3" stroke-linecap="round"/>
+<path d="M99 82C95 68 103 61 111 58C104 65 104 73 103 82Z" fill="#42455f" stroke="#12121d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<g class="blink"><ellipse cx="84" cy="121" rx="9" ry="11.5" fill="url(#iris)" stroke="#12121d" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="84" cy="123" rx="4.2" ry="5.6" fill="#11111b"/>
+<circle cx="80.6" cy="116" r="3.4" fill="#ffffff"/><circle cx="87.4" cy="126.5" r="1.6" fill="#ffffff" opacity="0.85"/>
+<path d="M74.5 114.5Q84 106.5 93.5 114.5" fill="none" stroke="#12121d" stroke-width="3" stroke-linecap="round"/></g><g class="blink"><ellipse cx="116" cy="121" rx="9" ry="11.5" fill="url(#iris)" stroke="#12121d" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="116" cy="123" rx="4.2" ry="5.6" fill="#11111b"/>
+<circle cx="112.6" cy="116" r="3.4" fill="#ffffff"/><circle cx="119.4" cy="126.5" r="1.6" fill="#ffffff" opacity="0.85"/>
+<path d="M106.5 114.5Q116 106.5 125.5 114.5" fill="none" stroke="#12121d" stroke-width="3" stroke-linecap="round"/></g>
+<ellipse cx="72" cy="134" rx="7" ry="3.5" fill="#f5c2e7" opacity="0.6"/>
+<ellipse cx="128" cy="134" rx="7" ry="3.5" fill="#f5c2e7" opacity="0.6"/>
+<path d="M95.5 138Q97.75 141.5 100 138Q102.25 141.5 104.5 138" fill="none" stroke="#12121d" stroke-width="1.8" stroke-linecap="round"/>
+</g>
+<path class="spark" d="M166 38l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5z" fill="#b4befe"/>
+<path class="spark" style="animation-delay:1.3s" d="M34 62l1.6 4.2 4.2 1.6-4.2 1.6-1.6 4.2-1.6-4.2-4.2-1.6 4.2-1.6z" fill="#74c7ec"/></g>
+</svg>

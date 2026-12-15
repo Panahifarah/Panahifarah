@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="162" height="29" viewBox="0 0 162 29" xml:space="preserve" role="img" aria-label="src.panahifar.ir">
+<title>src.panahifar.ir</title>
+<style>
+text{font-family:'JetBrainsMono Nerd Font','JetBrains Mono',ui-monospace,'Cascadia Code',SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono','Liberation Mono',monospace;white-space:pre;}
+.b{font-weight:700;}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;}}
+</style>
+<rect x="0.5" y="0.5" width="161" height="28" rx="14" fill="#1e1e2e" fill-opacity="0.9" stroke="#585b70" stroke-opacity="0.3"/><path transform="translate(12 6.5) scale(0.0625)" d="M208,80H32a8,8,0,0,0-8,8v48a96.3,96.3,0,0,0,32.54,72H32a8,8,0,0,0,0,16H208a8,8,0,0,0,0-16H183.46a96.59,96.59,0,0,0,27-40.09A40,40,0,0,0,248,128v-8A40,40,0,0,0,208,80Zm24,48a24,24,0,0,1-17.2,23,95.78,95.78,0,0,0,1.2-15V97.38A24,24,0,0,1,232,120ZM112,56V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0Zm32,0V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0ZM80,56V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0Z" fill="#b4befe"/><text x="35" y="19" font-size="12" fill="#cdd6f4">src.panahifar.ir</text>
+</svg>

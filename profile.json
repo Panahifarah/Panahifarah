@@ -1,0 +1,376 @@
+{
+    "identity": {
+        "name": "Amir Husayn Panahifar",
+        "title": "DevOps Engineer",
+        "tagline": "Harmony from Chaos — in Cloud I trust.",
+        "about": "DevOps Engineer with a software engineering background, building resilient infrastructure and delivery systems. I simplify operational complexity through clear and maintainable workflows that help teams deliver reliable, repeatable changes across evolving environments."
+    },
+    "terminal": {
+        "user": "ahp",
+        "host": "joshua",
+        "session": [
+            {
+                "command": "kitten icat ~/Pictures/kids-story.jpg",
+                "image": {
+                    "file": "scripts/media/kids-story.jpg",
+                    "height": 220,
+                    "alt": "A still from The Animatrix, Kid's Story: an eye looking through fingers"
+                }
+            },
+            {
+                "command": "cat ~/kids-story.txt",
+                "quote": {
+                    "lines": [
+                        "Could someone please tell me?",
+                        "Why does it feel more real when I dream than when I am awake?",
+                        "How can I know if my senses are lying?"
+                    ],
+                    "source": "The Animatrix, Kid’s Story"
+                }
+            }
+        ]
+    },
+    "sources": {
+        "github": {
+            "url": "https://github.com",
+            "user": "Panahifarah"
+        },
+        "gitea": {
+            "url": "https://src.panahifar.ir",
+            "user": "ahp"
+        },
+        "utcOffsetMinutes": 210,
+        "heatmapWeeks": 26
+    },
+    "repositories": {
+        "githubFeatured": [
+            "cloud-ops-skills",
+            "arvancloud-agent-skills",
+            "arcmd"
+        ],
+        "featured": [
+            "prx",
+            "archive-utils",
+            "sshctl",
+            "lazyntfy",
+            "daena",
+            "parchlinux-cloud"
+        ],
+        "notOwn": [
+            "ctop",
+            "emailwiz",
+            "pensieve-site",
+            ".profile"
+        ],
+        "languageIgnoreRepos": [
+            "kawaii"
+        ],
+        "languageIgnore": [
+            "Markdown"
+        ]
+    },
+    "toolkit": {
+        "legend": {
+            "used": "used in documented work",
+            "listed": "toolkit"
+        },
+        "groups": [
+            {
+                "name": "systems",
+                "color": "blue",
+                "tools": [
+                    [
+                        "linux",
+                        "linux",
+                        true
+                    ],
+                    [
+                        "freebsd",
+                        "freebsd",
+                        false
+                    ],
+                    [
+                        "openbsd",
+                        "openbsd",
+                        false
+                    ],
+                    [
+                        "bash",
+                        "gnubash",
+                        true
+                    ],
+                    [
+                        "posix shell",
+                        null,
+                        false
+                    ]
+                ]
+            },
+            {
+                "name": "languages & frameworks",
+                "color": "lavender",
+                "tools": [
+                    [
+                        "go",
+                        "go",
+                        true
+                    ],
+                    [
+                        "python",
+                        "python",
+                        true
+                    ],
+                    [
+                        "node.js",
+                        "nodedotjs",
+                        false
+                    ],
+                    [
+                        "javascript",
+                        "javascript",
+                        true
+                    ],
+                    [
+                        "typescript",
+                        "typescript",
+                        true
+                    ],
+                    [
+                        "react",
+                        "react",
+                        true
+                    ],
+                    [
+                        "asp.net core",
+                        "dotnet",
+                        true
+                    ]
+                ]
+            },
+            {
+                "name": "delivery & automation",
+                "color": "green",
+                "tools": [
+                    [
+                        "git",
+                        "git",
+                        true
+                    ],
+                    [
+                        "gitlab",
+                        "gitlab",
+                        true
+                    ],
+                    [
+                        "terraform",
+                        "terraform",
+                        true
+                    ],
+                    [
+                        "ansible",
+                        "ansible",
+                        false
+                    ]
+                ]
+            },
+            {
+                "name": "containers & orchestration",
+                "color": "sapphire",
+                "tools": [
+                    [
+                        "docker",
+                        "docker",
+                        true
+                    ],
+                    [
+                        "kubernetes",
+                        "kubernetes",
+                        true
+                    ],
+                    [
+                        "helm",
+                        "helm",
+                        true
+                    ]
+                ]
+            },
+            {
+                "name": "networking & edge",
+                "color": "sky",
+                "tools": [
+                    [
+                        "openresty",
+                        null,
+                        true
+                    ],
+                    [
+                        "traefik",
+                        "traefikproxy",
+                        false
+                    ],
+                    [
+                        "haproxy",
+                        null,
+                        false
+                    ],
+                    [
+                        "keepalived",
+                        null,
+                        false
+                    ]
+                ]
+            },
+            {
+                "name": "data, storage & messaging",
+                "color": "teal",
+                "tools": [
+                    [
+                        "rustfs",
+                        null,
+                        true
+                    ],
+                    [
+                        "postgresql",
+                        "postgresql",
+                        false
+                    ],
+                    [
+                        "mongodb",
+                        "mongodb",
+                        false
+                    ],
+                    [
+                        "redis",
+                        "redis",
+                        false
+                    ],
+                    [
+                        "rabbitmq",
+                        "rabbitmq",
+                        false
+                    ]
+                ]
+            },
+            {
+                "name": "observability & logging",
+                "color": "peach",
+                "tools": [
+                    [
+                        "grafana",
+                        "grafana",
+                        true
+                    ],
+                    [
+                        "prometheus",
+                        "prometheus",
+                        false
+                    ],
+                    [
+                        "loki",
+                        null,
+                        false
+                    ],
+                    [
+                        "promtail",
+                        null,
+                        false
+                    ],
+                    [
+                        "jaeger",
+                        "jaeger",
+                        false
+                    ],
+                    [
+                        "elasticsearch",
+                        "elasticsearch",
+                        false
+                    ],
+                    [
+                        "kibana",
+                        "kibana",
+                        false
+                    ],
+                    [
+                        "logstash",
+                        "logstash",
+                        false
+                    ]
+                ]
+            },
+            {
+                "name": "identity & access",
+                "color": "pink",
+                "tools": [
+                    [
+                        "keycloak",
+                        "keycloak",
+                        true
+                    ],
+                    [
+                        "active directory",
+                        null,
+                        true
+                    ],
+                    [
+                        "ldap",
+                        null,
+                        true
+                    ],
+                    [
+                        "oidc",
+                        "openid",
+                        true
+                    ]
+                ]
+            },
+            {
+                "name": "artifacts & registries",
+                "color": "mauve",
+                "tools": [
+                    [
+                        "harbor",
+                        "harbor",
+                        false
+                    ],
+                    [
+                        "nexus",
+                        "sonatype",
+                        false
+                    ]
+                ]
+            }
+        ]
+    },
+    "contact": [
+        {
+            "id": "web",
+            "icon": "globe",
+            "label": "panahifar.ir",
+            "url": "https://panahifar.ir"
+        },
+        {
+            "id": "github",
+            "icon": "github",
+            "label": "github.com/Panahifarah",
+            "url": "https://github.com/Panahifarah"
+        },
+        {
+            "id": "gitea",
+            "icon": "coffee",
+            "label": "src.panahifar.ir",
+            "url": "https://src.panahifar.ir"
+        },
+        {
+            "id": "linkedin",
+            "icon": "linkedin-logo",
+            "label": "panahifarah",
+            "url": "https://linkedin.com/in/panahifarah"
+        },
+        {
+            "id": "email",
+            "icon": "envelope-simple",
+            "label": "ahp@panahifar.ir",
+            "url": "mailto:ahp@panahifar.ir"
+        }
+    ]
+}
