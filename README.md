@@ -21,9 +21,9 @@ DevOps Engineer with a software engineering background, building resilient infra
 
 ## `~/activity`
 
-<img src="assets/activity-github.svg" width="100%" alt="GitHub activity on github.com: 4 own repositories, 156 contributions in the past year over 19 active days, longest streak 5 days; languages JavaScript, Makefile. Synced 2026-12-16.">
+<img src="assets/activity-github.svg" width="100%" alt="GitHub activity on github.com: 4 own repositories, 183 contributions in the past year over 21 active days, longest streak 5 days; languages JavaScript, Makefile. Synced 2026-12-17.">
 
-<img src="assets/activity-gitea.svg" width="100%" alt="Gitea activity on src.panahifar.ir: 9 own repositories, 153 contributions in the past year over 18 active days, longest streak 4 days; languages Go, TypeScript, Python, Shell, CSS. Synced 2026-12-16.">
+<img src="assets/activity-gitea.svg" width="100%" alt="Gitea activity on src.panahifar.ir: 9 own repositories, 153 contributions in the past year over 18 active days, longest streak 4 days; languages Go, TypeScript, Python, Shell, CSS. Synced 2026-12-17.">
 
 ## `~/projects`
 
