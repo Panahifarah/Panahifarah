@@ -21,9 +21,7 @@ DevOps Engineer with a software engineering background, building resilient infra
 
 ## `~/activity`
 
-<img src="assets/activity-github.svg" width="100%" alt="GitHub activity on github.com: 4 own repositories, 183 contributions in the past year over 21 active days, longest streak 5 days; languages JavaScript, Makefile. Synced 2026-12-17.">
-
-<img src="assets/activity-gitea.svg" width="100%" alt="Gitea activity on src.panahifar.ir: 9 own repositories, 153 contributions in the past year over 18 active days, longest streak 4 days; languages Go, TypeScript, Python, Shell, CSS. Synced 2026-12-17.">
+<img src="assets/activity-github.svg" width="100%" alt="GitHub activity on github.com: 31 own repositories (21 private), 588 contributions in the past year over 54 active days, longest streak 7 days; languages TypeScript, Go, PHP, JavaScript, Python. Synced 2026-12-17.">
 
 ## `~/projects`
 
@@ -31,12 +29,10 @@ DevOps Engineer with a software engineering background, building resilient infra
   <a href="https://github.com/Panahifarah/cloud-ops-skills"><img src="assets/projects/github-cloud-ops-skills.svg" width="420" alt="cloud-ops-skills: Safe Cloud Operations via MCP"></a>
   <a href="https://github.com/Panahifarah/arvancloud-agent-skills"><img src="assets/projects/github-arvancloud-agent-skills.svg" width="420" alt="arvancloud-agent-skills: Unofficial AI agent skills for ArvanCloud (MCP)"></a>
   <a href="https://github.com/Panahifarah/arcmd"><img src="assets/projects/github-arcmd.svg" width="420" alt="arcmd: 📝 Soothing pastel theme for ArcMD"></a>
-  <a href="https://src.panahifar.ir/ahp/prx"><img src="assets/projects/gitea-prx.svg" width="420" alt="prx: Safe proxy routing manager for Linux"></a>
-  <a href="https://src.panahifar.ir/ahp/archive-utils"><img src="assets/projects/gitea-archive-utils.svg" width="420" alt="archive-utils: Safe, simple, universal archive management tools."></a>
-  <a href="https://src.panahifar.ir/ahp/sshctl"><img src="assets/projects/gitea-sshctl.svg" width="420" alt="sshctl: SSH configuration management toolkit"></a>
-  <a href="https://src.panahifar.ir/ahp/lazyntfy"><img src="assets/projects/gitea-lazyntfy.svg" width="420" alt="lazyntfy: Lazy terminal client for ntfy"></a>
-  <a href="https://src.panahifar.ir/ahp/daena"><img src="assets/projects/gitea-daena.svg" width="420" alt="daena: Collect. Keep. Ship. That’s Daena!"></a>
-  <a href="https://src.panahifar.ir/ahp/parchlinux-cloud"><img src="assets/projects/gitea-parchlinux-cloud.svg" width="420" alt="parchlinux-cloud: Cloud Images of Parch Linux"></a>
+  <a href="https://github.com/Panahifarah/prx"><img src="assets/projects/github-prx.svg" width="420" alt="prx: Safe proxy routing manager for Linux"></a>
+  <a href="https://github.com/Panahifarah/archive-utils"><img src="assets/projects/github-archive-utils.svg" width="420" alt="archive-utils: Safe, simple, universal archive management tools."></a>
+  <a href="https://github.com/Panahifarah/lazyntfy"><img src="assets/projects/github-lazyntfy.svg" width="420" alt="lazyntfy: Lazy terminal client for ntfy"></a>
+  <a href="https://github.com/Panahifarah/parchlinux-cloud"><img src="assets/projects/github-parchlinux-cloud.svg" width="420" alt="parchlinux-cloud: Cloud Images of Parch Linux"></a>
 </p>
 
 ## `~/contact`

@@ -1,43 +1,76 @@
 {
   "synced": "2026-12-17",
-  "github": {
+  "public": {
     "created": "2019-12-06",
-    "publicRepos": 14,
-    "ownRepos": 4,
-    "stars": 6,
+    "ownRepos": 10,
+    "stars": 5,
     "followers": 12,
-    "languages": [
-      [
-        "JavaScript",
-        45920
-      ],
-      [
-        "Makefile",
-        2388
-      ]
-    ],
+    "languages": {
+      "Dockerfile": 2580,
+      "Go": 1102519,
+      "Go Template": 3216,
+      "TypeScript": 1029156,
+      "JavaScript": 47516,
+      "CSS": 18182,
+      "Shell": 18935,
+      "Makefile": 11839,
+      "HCL": 4876
+    },
     "days": {
       "2026-07-14": 2,
       "2026-07-15": 9,
       "2026-07-16": 18,
+      "2026-08-25": 18,
+      "2026-09-06": 2,
+      "2026-09-12": 18,
+      "2026-09-14": 1,
       "2026-09-28": 17,
       "2026-09-29": 1,
-      "2026-11-05": 5,
+      "2026-10-01": 7,
+      "2026-10-02": 1,
+      "2026-10-07": 16,
+      "2026-10-09": 5,
+      "2026-10-10": 1,
+      "2026-10-11": 18,
+      "2026-10-14": 4,
+      "2026-10-15": 22,
+      "2026-10-16": 14,
+      "2026-10-18": 39,
+      "2026-10-19": 5,
+      "2026-10-20": 6,
+      "2026-10-23": 1,
+      "2026-10-28": 7,
+      "2026-10-29": 4,
+      "2026-10-30": 19,
+      "2026-10-31": 7,
+      "2026-11-02": 6,
+      "2026-11-05": 39,
       "2026-11-07": 1,
-      "2026-11-08": 1,
+      "2026-11-08": 16,
+      "2026-11-10": 5,
+      "2026-11-11": 40,
+      "2026-11-12": 5,
+      "2026-11-13": 4,
+      "2026-11-18": 4,
+      "2026-11-20": 2,
       "2026-11-22": 3,
-      "2026-11-26": 58,
+      "2026-11-23": 1,
+      "2026-11-26": 65,
       "2026-11-27": 3,
       "2026-11-30": 10,
       "2026-12-01": 2,
       "2026-12-02": 1,
-      "2026-12-03": 9,
-      "2026-12-04": 3,
+      "2026-12-03": 16,
+      "2026-12-04": 14,
+      "2026-12-05": 5,
+      "2026-12-06": 2,
+      "2026-12-09": 1,
       "2026-12-11": 4,
-      "2026-12-12": 1,
-      "2026-12-15": 8,
+      "2026-12-12": 7,
+      "2026-12-14": 1,
+      "2026-12-15": 9,
       "2026-12-16": 26,
-      "2026-12-17": 1
+      "2026-12-17": 34
     },
     "featured": [
       {
@@ -75,152 +108,83 @@
         "updated": "2026-12-11",
         "release": null,
         "commits": 2
-      }
-    ]
-  },
-  "gitea": {
-    "created": "2026-08-25",
-    "publicRepos": 23,
-    "ownRepos": 9,
-    "languages": [
-      [
-        "Go",
-        1102519
-      ],
-      [
-        "TypeScript",
-        1029156
-      ],
-      [
-        "Python",
-        342779
-      ],
-      [
-        "Shell",
-        22123
-      ],
-      [
-        "CSS",
-        18182
-      ],
-      [
-        "Makefile",
-        11173
-      ],
-      [
-        "HCL",
-        4876
-      ],
-      [
-        "Go Template",
-        3216
-      ],
-      [
-        "Dockerfile",
-        3136
-      ],
-      [
-        "SVG",
-        2033
-      ],
-      [
-        "JavaScript",
-        1596
-      ]
-    ],
-    "days": {
-      "2026-08-25": 3,
-      "2026-09-12": 17,
-      "2026-09-14": 3,
-      "2026-10-08": 8,
-      "2026-10-09": 6,
-      "2026-10-10": 3,
-      "2026-10-11": 5,
-      "2026-10-13": 1,
-      "2026-10-14": 12,
-      "2026-10-15": 6,
-      "2026-10-18": 52,
-      "2026-10-19": 16,
-      "2026-10-20": 4,
-      "2026-10-28": 4,
-      "2026-10-30": 1,
-      "2026-11-05": 5,
-      "2026-11-06": 2,
-      "2026-12-03": 5
-    },
-    "featured": [
+      },
       {
-        "source": "gitea",
+        "source": "github",
         "name": "prx",
-        "url": "https://src.panahifar.ir/ahp/prx",
+        "url": "https://github.com/Panahifarah/prx",
         "description": "Safe proxy routing manager for Linux",
         "language": "Go",
         "stars": 0,
         "forks": 0,
-        "updated": "2026-10-15",
+        "updated": "2026-12-17",
         "release": null,
         "commits": 21
       },
       {
-        "source": "gitea",
+        "source": "github",
         "name": "archive-utils",
-        "url": "https://src.panahifar.ir/ahp/archive-utils",
+        "url": "https://github.com/Panahifarah/archive-utils",
         "description": "Safe, simple, universal archive management tools.",
         "language": "Go",
         "stars": 0,
         "forks": 0,
-        "updated": "2026-11-05",
+        "updated": "2026-12-17",
         "release": null,
         "commits": 34
       },
       {
-        "source": "gitea",
-        "name": "sshctl",
-        "url": "https://src.panahifar.ir/ahp/sshctl",
-        "description": "SSH configuration management toolkit",
-        "language": "Python",
-        "stars": 0,
-        "forks": 0,
-        "updated": "2026-10-30",
-        "release": "v0.1.2",
-        "commits": 20
-      },
-      {
-        "source": "gitea",
+        "source": "github",
         "name": "lazyntfy",
-        "url": "https://src.panahifar.ir/ahp/lazyntfy",
+        "url": "https://github.com/Panahifarah/lazyntfy",
         "description": "Lazy terminal client for ntfy",
         "language": "Go",
         "stars": 0,
         "forks": 0,
-        "updated": "2026-10-11",
+        "updated": "2026-12-17",
         "release": null,
         "commits": 18
       },
       {
-        "source": "gitea",
-        "name": "daena",
-        "url": "https://src.panahifar.ir/ahp/daena",
-        "description": "Collect. Keep. Ship. That’s Daena!",
-        "language": "Python",
-        "stars": 0,
-        "forks": 0,
-        "updated": "2026-10-13",
-        "release": null,
-        "commits": 10
-      },
-      {
-        "source": "gitea",
+        "source": "github",
         "name": "parchlinux-cloud",
-        "url": "https://src.panahifar.ir/ahp/parchlinux-cloud",
+        "url": "https://github.com/Panahifarah/parchlinux-cloud",
         "description": "Cloud Images of Parch Linux",
         "language": "Shell",
         "stars": 0,
         "forks": 0,
-        "updated": "2026-10-18",
+        "updated": "2026-12-17",
         "release": null,
         "commits": 5
       }
     ]
+  },
+  "private": {
+    "ownRepos": 21,
+    "stars": 1,
+    "languages": {
+      "PHP": 931581,
+      "Hack": 2144,
+      "CSS": 182128,
+      "C#": 80083,
+      "Shell": 225261,
+      "JavaScript": 489367,
+      "HTML": 286944,
+      "SCSS": 26030,
+      "Batchfile": 12832,
+      "Python": 446650,
+      "Sass": 449,
+      "Dockerfile": 2305,
+      "Makefile": 5878,
+      "TypeScript": 1086305,
+      "Lua": 32119,
+      "QML": 313355,
+      "GLSL": 5404,
+      "C": 9881,
+      "Vue": 340232,
+      "Blade": 72832,
+      "Meson": 3184,
+      "Go": 272805
+    }
   }
 }

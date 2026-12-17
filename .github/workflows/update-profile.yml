@@ -1,8 +1,12 @@
 name: update-profile
 
-# Regenerates README.md and assets/ from profile.json and public API data.
+# Regenerates README.md and assets/ from profile.json and GitHub API data.
 # Security posture:
-#   - only the built-in GITHUB_TOKEN, no personal access token or other secret;
+#   - public data and the commit use the built-in GITHUB_TOKEN;
+#   - private repositories are only summed, with PROFILE_STATS_TOKEN: a fine-grained
+#     token limited to Metadata: read-only, so it cannot read any code;
+#   - PROFILE_STATS_EXCLUDE names private repositories to leave out of the sums;
+#     it is a secret because this repository and its logs are public;
 #   - default permissions are none, the job gets contents: write to commit;
 #   - no pull_request / pull_request_target triggers, so untrusted code never runs here;
 #   - third-party actions pinned to full commit SHAs;
@@ -40,15 +44,11 @@ jobs:
         with:
           node-version: 24
 
-      - name: Preflight (Gitea reachability)
-        run: |
-          if ! node -e "fetch('https://src.panahifar.ir/api/v1/version', {signal: AbortSignal.timeout(15000)}).then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"; then
-            echo "::warning::src.panahifar.ir is unreachable from this runner - the Gitea panel keeps its last good data."
-          fi
-
       - name: Generate README and assets
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          STATS_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
+          STATS_EXCLUDE: ${{ secrets.PROFILE_STATS_EXCLUDE }}
         run: make generate
 
       - name: Validate output

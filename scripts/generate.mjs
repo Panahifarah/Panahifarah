@@ -7,15 +7,19 @@
  *   scripts/icons.json            vendored icon paths (Simple Icons CC0, Phosphor MIT)
  *   assets/data.json              last good API data, reused when a source is down
  *
- * Live data comes from two sources, each collected and kept independently:
- *   - GitHub GraphQL API, read with GITHUB_TOKEN (the workflow's built-in token;
- *     no personal access token). Only public repositories are queried. The token
- *     is sent to api.github.com and nowhere else, and is never written out.
- *     Without GITHUB_TOKEN the last good GitHub data is kept.
- *   - Gitea API on src.panahifar.ir, public and unauthenticated.
+ * Live data comes from the GitHub GraphQL API in two parts, each kept at its last
+ * good state when it cannot be read:
+ *   - public repositories and contributions, with GITHUB_TOKEN (the workflow's
+ *     built-in token);
+ *   - totals of the private repositories, with STATS_TOKEN (a personal token that
+ *     can only read metadata). Only sums leave this script: private names are never
+ *     written to a file or to the log, which are both public. STATS_EXCLUDE lists
+ *     private repositories that are not own work, so their names stay out of
+ *     profile.json.
+ * Tokens are sent to api.github.com and nowhere else, and are never written out.
  * No third-party stats service is involved: every image is rendered here and
  * committed to the repository. Images used by the terminal
- * (scripts/media/) are embedded as data URIs, since Gitea serves SVGs inside
+ * (scripts/media/) are embedded as data URIs, since GitHub serves SVGs inside
  * <img>, where external references never load. Everything is rendered in
  * memory and validated before any file is written: a failed run leaves the last
  * good README and assets untouched.
@@ -37,8 +41,6 @@ const icons = JSON.parse(await readFile(join(root, 'scripts/icons.json'), 'utf8'
 const template = await readFile(join(root, 'scripts/README.template.md'), 'utf8');
 
 const { sources, repositories } = profile;
-const giteaUrl = sources.gitea.url.replace(/\/$/, '');
-const giteaHost = new URL(giteaUrl).host;
 const githubHost = new URL(sources.github.url).host;
 const GITHUB_API = 'https://api.github.com';
 
@@ -90,100 +92,14 @@ async function get(url, init = {}) {
   }
   return { body: await response.json(), headers: response.headers };
 }
-const getJson = async (url) => (await get(url)).body;
-
-/** Resolves to null on 404, so "no release" is not mistaken for an outage. */
-async function getOptional(url) {
-  try {
-    return await getJson(url);
-  } catch (error) {
-    if (error instanceof HttpError && error.status === 404) {
-      return null;
-    }
-    throw error;
-  }
-}
-
 const dayKey = (seconds) =>
   new Date((seconds + sources.utcOffsetMinutes * 60) * 1000).toISOString().slice(0, 10);
 const today = () => dayKey(Date.now() / 1000);
-
-function isOwn(repo) {
-  return !repo.fork && !repo.mirror && !repo.original_url && !repo.private
-    && !repositories.notOwn.includes(repo.name);
-}
-
-async function collectGitea() {
-  const api = `${giteaUrl}/api/v1`;
-  const user = sources.gitea.user;
-  const account = await getJson(`${api}/users/${user}`);
-
-  const repos = [];
-  for (let page = 1; ; page++) {
-    const batch = await getJson(`${api}/users/${user}/repos?limit=50&page=${page}`);
-    repos.push(...batch.filter((repo) => !repo.private));
-    if (batch.length < 50) {
-      break;
-    }
-  }
-  const own = repos.filter(isOwn);
-
-  const languageBytes = {};
-  for (const repo of own) {
-    if (repositories.languageIgnoreRepos.includes(repo.name)) {
-      continue;
-    }
-    for (const [name, bytes] of Object.entries(await getJson(`${api}/repos/${repo.full_name}/languages`))) {
-      if (!repositories.languageIgnore.includes(name)) {
-        languageBytes[name] = (languageBytes[name] ?? 0) + bytes;
-      }
-    }
-  }
-
-  const days = {};
-  for (const { timestamp, contributions } of await getJson(`${api}/users/${user}/heatmap`)) {
-    const key = dayKey(timestamp);
-    days[key] = (days[key] ?? 0) + contributions;
-  }
-
-  const featured = [];
-  for (const name of repositories.featured) {
-    const repo = repos.find((candidate) => candidate.name === name);
-    if (!repo) {
-      console.warn(`featured repository not found or not public: ${name}`);
-      continue;
-    }
-    const release = await getOptional(`${api}/repos/${repo.full_name}/releases/latest`);
-    const commits = await get(`${api}/repos/${repo.full_name}/commits?limit=1&stat=false&verification=false&files=false`);
-    featured.push({
-      source: 'gitea',
-      name: repo.name,
-      url: repo.html_url,
-      description: repo.description || '',
-      language: repo.language || null,
-      stars: repo.stars_count,
-      forks: repo.forks_count,
-      updated: repo.updated_at.slice(0, 10),
-      release: release?.tag_name ?? null,
-      commits: Number(commits.headers.get('x-total-count')) || null,
-    });
-  }
-
-  return {
-    created: account.created.slice(0, 10),
-    publicRepos: repos.length,
-    ownRepos: own.length,
-    languages: Object.entries(languageBytes).sort((a, b) => b[1] - a[1]),
-    days,
-    featured,
-  };
-}
 
 const GITHUB_QUERY = `query($login: String!) {
   user(login: $login) {
     createdAt
     followers { totalCount }
-    public: repositories(ownerAffiliations: OWNER, privacy: PUBLIC) { totalCount }
     repositories(ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false, first: 100, orderBy: {field: PUSHED_AT, direction: DESC}) {
       nodes {
         name url description isMirror isArchived stargazerCount forkCount pushedAt
@@ -199,7 +115,65 @@ const GITHUB_QUERY = `query($login: String!) {
   }
 }`;
 
-async function collectGithub() {
+const PRIVATE_QUERY = `query {
+  viewer {
+    login
+    repositories(ownerAffiliations: OWNER, privacy: PRIVATE, isFork: false, first: 100) {
+      nodes { name isMirror stargazerCount languages(first: 20) { edges { size node { name } } } }
+    }
+  }
+}`;
+
+const isOwn = (repo) => !repo.isMirror && !repositories.notOwn.includes(repo.name);
+
+/** Bytes per language over the given repositories. */
+function sumLanguages(repos) {
+  const bytes = {};
+  for (const repo of repos) {
+    if (repositories.languageIgnoreRepos.includes(repo.name)) {
+      continue;
+    }
+    for (const { size, node } of repo.languages.edges) {
+      if (!repositories.languageIgnore.includes(node.name)) {
+        bytes[node.name] = (bytes[node.name] ?? 0) + size;
+      }
+    }
+  }
+  return bytes;
+}
+
+const sumStars = (repos) => repos.reduce((sum, repo) => sum + repo.stargazerCount, 0);
+
+/** Sums over the private repositories. Nothing that identifies one may be returned, thrown or logged. */
+async function collectPrivate() {
+  const token = process.env.STATS_TOKEN;
+  if (!token) {
+    throw new Error('STATS_TOKEN is not set');
+  }
+  const { body } = await get(`${GITHUB_API}/graphql`, {
+    method: 'POST',
+    headers: { authorization: `bearer ${token}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ query: PRIVATE_QUERY }),
+  });
+  if (body.errors?.length || !body.data?.viewer) {
+    throw new Error(`graphql: ${body.errors?.map((e) => e.type ?? 'error').join('; ') || 'no viewer'}`);
+  }
+  const { login, repositories: { nodes } } = body.data.viewer;
+  if (login.toLowerCase() !== sources.github.user.toLowerCase()) {
+    throw new Error('STATS_TOKEN belongs to another account');
+  }
+  if (!nodes.length) {
+    throw new Error('STATS_TOKEN sees no private repositories');
+  }
+  const excluded = (process.env.STATS_EXCLUDE ?? '').split(/[\s,]+/).filter(Boolean);
+  if (!excluded.length) {
+    console.warn('STATS_EXCLUDE is empty: every private repository counts as own work');
+  }
+  const own = nodes.filter((repo) => isOwn(repo) && !excluded.includes(repo.name));
+  return { ownRepos: own.length, stars: sumStars(own), languages: sumLanguages(own) };
+}
+
+async function collectPublic() {
   const token = process.env.GITHUB_TOKEN;
   if (!token) {
     throw new Error('GITHUB_TOKEN is not set');
@@ -214,19 +188,7 @@ async function collectGithub() {
     throw new Error(`graphql: ${body.errors?.map((e) => e.message).join('; ') || 'user not found'}`);
   }
   const user = body.data.user;
-  const own = user.repositories.nodes.filter((repo) => !repo.isMirror && !repositories.notOwn.includes(repo.name));
-
-  const languageBytes = {};
-  for (const repo of own) {
-    if (repositories.languageIgnoreRepos.includes(repo.name)) {
-      continue;
-    }
-    for (const { size, node } of repo.languages.edges) {
-      if (!repositories.languageIgnore.includes(node.name)) {
-        languageBytes[node.name] = (languageBytes[node.name] ?? 0) + size;
-      }
-    }
-  }
+  const own = user.repositories.nodes.filter(isOwn);
 
   const days = {};
   for (const week of user.contributionsCollection.contributionCalendar.weeks) {
@@ -238,10 +200,10 @@ async function collectGithub() {
   }
 
   const featured = [];
-  for (const name of repositories.githubFeatured ?? []) {
+  for (const name of repositories.featured) {
     const repo = own.find((candidate) => candidate.name === name);
     if (!repo) {
-      console.warn(`featured GitHub repository not found or not public: ${name}`);
+      console.warn(`no card for ${name}: not found or not public`);
       continue;
     }
     featured.push({
@@ -260,11 +222,10 @@ async function collectGithub() {
 
   return {
     created: user.createdAt.slice(0, 10),
-    publicRepos: user.public.totalCount,
     ownRepos: own.length,
-    stars: own.reduce((sum, repo) => sum + repo.stargazerCount, 0),
+    stars: sumStars(own),
     followers: user.followers.totalCount,
-    languages: Object.entries(languageBytes).sort((a, b) => b[1] - a[1]),
+    languages: sumLanguages(own),
     days,
     featured,
   };
@@ -274,7 +235,7 @@ async function collect() {
   const previous = await readFile(join(assets, 'data.json'), 'utf8').then(JSON.parse, () => ({}));
   const data = { synced: previous.synced ?? null };
   let fresh = false;
-  for (const [key, collector] of [['github', collectGithub], ['gitea', collectGitea]]) {
+  for (const [key, collector] of [['public', collectPublic], ['private', collectPrivate]]) {
     try {
       data[key] = await collector();
       fresh = true;
@@ -287,6 +248,24 @@ async function collect() {
     data.synced = today();
   }
   return data;
+}
+
+/** Public data with the private sums added: what the activity panel shows. */
+function combine({ public: open, private: closed }) {
+  if (!open) {
+    return null;
+  }
+  const bytes = { ...open.languages };
+  for (const [name, size] of Object.entries(closed?.languages ?? {})) {
+    bytes[name] = (bytes[name] ?? 0) + size;
+  }
+  return {
+    ...open,
+    ownRepos: open.ownRepos + (closed?.ownRepos ?? 0),
+    ownPrivate: closed?.ownRepos ?? 0,
+    stars: open.stars + (closed?.stars ?? 0),
+    languages: Object.entries(bytes).sort((a, b) => b[1] - a[1]),
+  };
 }
 
 /* ── SVG primitives ───────────────────────────────────────────────── */
@@ -640,15 +619,14 @@ function toolkit() {
 
 const SOURCES = {
   github: { label: 'GitHub', icon: 'github', host: githubHost },
-  gitea: { label: 'Gitea', icon: 'coffee', host: giteaHost },
 };
 
-/** One source's activity: heatmap, counters, languages and account facts. */
-function activity(data, sourceKey) {
+/** GitHub activity: heatmap, counters, languages and account facts. */
+function activity(data) {
   const width = 860;
   const height = 350;
-  const source = SOURCES[sourceKey];
-  const stats = data[sourceKey];
+  const source = SOURCES.github;
+  const stats = combine(data);
   let body = panel(width, height);
 
   if (!stats) {
@@ -656,7 +634,7 @@ function activity(data, sourceKey) {
     return { svg: svg(width, height, `${source.label} activity is unavailable`, body), alt: `${source.label} activity is unavailable right now.` };
   }
 
-  body += icon(source.icon, 36, 36, 16, C.lavender) + text(60, 49, span(source.host, C.mauve, 'class="b"') + span(`  /${sources[sourceKey].user}`, C.overlay1), { size: T.md });
+  body += icon(source.icon, 36, 36, 16, C.lavender) + text(60, 49, span(source.host, C.mauve, 'class="b"') + span(`  /${sources.github.user}`, C.overlay1), { size: T.md });
 
   /* contribution heatmap */
   const weeks = sources.heatmapWeeks;
@@ -763,12 +741,12 @@ function activity(data, sourceKey) {
   /* footer: account facts, also straight from the source's API */
   const footY = height - GAP - 16;
   body += `<line x1="${GAP + 1}" y1="${footY - 24}" x2="${width - GAP - 1}" y2="${footY - 24}" stroke="${C.surface0}"/>`;
-  const social = sourceKey === 'github' ? `  ·  ${stats.stars} stars  ·  ${stats.followers} followers` : '';
-  const account = span(`${stats.publicRepos} public repositories`, C.subtext0) + span(`${social}  ·  member since ${stats.created}`, C.overlay1);
+  const own = stats.ownPrivate ? `${stats.ownRepos - stats.ownPrivate} public + ${stats.ownPrivate} private` : `${stats.ownRepos} public`;
+  const account = span(own, C.subtext0) + span(`  ·  ${stats.stars} stars  ·  ${stats.followers} followers  ·  member since ${stats.created}`, C.overlay1);
   body += icon('folder-simple', 36, footY - 12, 14, C.overlay1) + text(56, footY, account, { size: T.sm });
   body += text(width - 36, footY, esc(`synced ${data.synced ?? 'never'}`), { size: T.sm, fill: C.overlay1, anchor: 'end' });
 
-  const alt = `${source.label} activity on ${source.host}: ${stats.ownRepos} own repositories, ${total} contributions in the past year over ${activeDays.length} active days, longest streak ${longest} days; languages ${top.map(([n]) => n).join(', ') || 'none detected'}. Synced ${data.synced}.`;
+  const alt = `${source.label} activity on ${source.host}: ${stats.ownRepos} own repositories${stats.ownPrivate ? ` (${stats.ownPrivate} private)` : ''}, ${total} contributions in the past year over ${activeDays.length} active days, longest streak ${longest} days; languages ${top.map(([n]) => n).join(', ') || 'none detected'}. Synced ${data.synced}.`;
   return { svg: svg(width, height, alt, body), alt };
 }
 
@@ -826,9 +804,9 @@ function projectCard(project) {
   return svg(width, height, `${project.name}: ${project.description}`, body);
 }
 
-/** Featured projects, GitHub first; cards are named by source so names never collide. */
-const featuredProjects = (data) => ['github', 'gitea'].flatMap((source) =>
-  (data[source]?.featured ?? []).map((project) => ({ ...project, source, card: `projects/${source}-${project.name}.svg` })));
+/** Featured projects in the order of profile.json; private ones have no card. */
+const featuredProjects = (data) =>
+  (data.public?.featured ?? []).map((project) => ({ ...project, card: `projects/${project.source}-${project.name}.svg` }));
 
 function contactPill({ icon: iconName, label }) {
   const width = Math.ceil(cw(T.sm) * label.length + 46);
@@ -865,7 +843,6 @@ function readme(data, alts) {
     about: identity.about,
     toolkit_alt: alts.toolkit,
     github_activity_alt: alts.github,
-    gitea_activity_alt: alts.gitea,
     projects: projects || '  <sub>projects are unavailable right now</sub>',
     contact,
     footer_alt: 'The companion is asleep. Reached target Sleep.',
@@ -935,14 +912,12 @@ for (const step of profile.terminal.session) {
   }
 }
 const toolkitAsset = toolkit();
-const githubActivity = activity(data, 'github');
-const giteaActivity = activity(data, 'gitea');
+const githubActivity = activity(data);
 const files = {
   'header.svg': header(data),
   'terminal.svg': terminal(media),
   'toolkit.svg': toolkitAsset.svg,
   'activity-github.svg': githubActivity.svg,
-  'activity-gitea.svg': giteaActivity.svg,
   'footer.svg': footer(),
   'mascot.svg': svg(200, 220, 'An original chibi companion in an Arch-peaked hoodie (unofficial)', MASCOT_DEFS + mascot(0, 0, 1), MASCOT_CSS),
   'data.json': JSON.stringify(data, null, 2) + '\n',
@@ -953,7 +928,7 @@ for (const project of featuredProjects(data)) {
 for (const entry of profile.contact) {
   files[`contact/${entry.id}.svg`] = contactPill(entry);
 }
-files['../README.md'] = readme(data, { toolkit: toolkitAsset.alt, github: githubActivity.alt, gitea: giteaActivity.alt });
+files['../README.md'] = readme(data, { toolkit: toolkitAsset.alt, github: githubActivity.alt });
 
 await validate(files);
 for (const [path, content] of Object.entries(files)) {

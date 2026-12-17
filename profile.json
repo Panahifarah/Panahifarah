@@ -35,20 +35,14 @@
             "url": "https://github.com",
             "user": "Panahifarah"
         },
-        "gitea": {
-            "url": "https://src.panahifar.ir",
-            "user": "ahp"
-        },
         "utcOffsetMinutes": 210,
         "heatmapWeeks": 26
     },
     "repositories": {
-        "githubFeatured": [
+        "featured": [
             "cloud-ops-skills",
             "arvancloud-agent-skills",
-            "arcmd"
-        ],
-        "featured": [
+            "arcmd",
             "prx",
             "archive-utils",
             "sshctl",
@@ -60,7 +54,11 @@
             "ctop",
             "emailwiz",
             "pensieve-site",
-            ".profile"
+            ".profile",
+            "interzone",
+            "krust",
+            "ccswitch",
+            "docker-gc"
         ],
         "languageIgnoreRepos": [
             "kawaii"

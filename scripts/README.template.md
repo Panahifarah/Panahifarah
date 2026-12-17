@@ -23,8 +23,6 @@
 
 <img src="assets/activity-github.svg" width="100%" alt="{{github_activity_alt}}">
 
-<img src="assets/activity-gitea.svg" width="100%" alt="{{gitea_activity_alt}}">
-
 ## `~/projects`
 
 <p align="center">
