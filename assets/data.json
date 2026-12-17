@@ -6,14 +6,14 @@
     "stars": 5,
     "followers": 12,
     "languages": {
+      "Makefile": 11839,
+      "JavaScript": 47516,
       "Dockerfile": 2580,
       "Go": 1102519,
       "Go Template": 3216,
       "TypeScript": 1029156,
-      "JavaScript": 47516,
       "CSS": 18182,
       "Shell": 18935,
-      "Makefile": 11839,
       "HCL": 4876
     },
     "days": {
@@ -70,7 +70,7 @@
       "2026-12-14": 1,
       "2026-12-15": 9,
       "2026-12-16": 26,
-      "2026-12-17": 34
+      "2026-12-17": 35
     },
     "featured": [
       {
