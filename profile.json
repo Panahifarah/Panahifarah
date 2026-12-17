@@ -353,12 +353,6 @@
             "url": "https://github.com/Panahifarah"
         },
         {
-            "id": "gitea",
-            "icon": "coffee",
-            "label": "src.panahifar.ir",
-            "url": "https://src.panahifar.ir"
-        },
-        {
             "id": "linkedin",
             "icon": "linkedin-logo",
             "label": "panahifarah",

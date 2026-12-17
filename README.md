@@ -40,7 +40,6 @@ DevOps Engineer with a software engineering background, building resilient infra
 <p align="center">
   <a href="https://panahifar.ir"><img src="assets/contact/web.svg" height="29" alt="panahifar.ir"></a>
   <a href="https://github.com/Panahifarah"><img src="assets/contact/github.svg" height="29" alt="github.com/Panahifarah"></a>
-  <a href="https://src.panahifar.ir"><img src="assets/contact/gitea.svg" height="29" alt="src.panahifar.ir"></a>
   <a href="https://linkedin.com/in/panahifarah"><img src="assets/contact/linkedin.svg" height="29" alt="panahifarah"></a>
   <a href="mailto:ahp@panahifar.ir"><img src="assets/contact/email.svg" height="29" alt="ahp@panahifar.ir"></a>
 </p>
