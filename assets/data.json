@@ -2,7 +2,7 @@
   "synced": "2026-12-17",
   "public": {
     "created": "2019-12-06",
-    "ownRepos": 13,
+    "ownRepos": 12,
     "stars": 5,
     "followers": 12,
     "languages": {
@@ -13,10 +13,10 @@
       "Go": 1102561,
       "Go Template": 3216,
       "TypeScript": 1042646,
-      "JavaScript": 46896,
+      "JavaScript": 1596,
       "CSS": 22696,
       "HTML": 577,
-      "Makefile": 11839,
+      "Makefile": 9451,
       "HCL": 4876
     },
     "days": {
@@ -76,7 +76,7 @@
       "2026-12-14": 1,
       "2026-12-15": 9,
       "2026-12-16": 25,
-      "2026-12-17": 94
+      "2026-12-17": 95
     },
     "featured": [
       {
