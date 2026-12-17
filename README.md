@@ -21,18 +21,18 @@ DevOps Engineer with a software engineering background, building resilient infra
 
 ## `~/activity`
 
-<img src="assets/activity-github.svg" width="100%" alt="GitHub activity on github.com: 32 own repositories (22 private), 593 contributions in the past year over 54 active days, longest streak 7 days; languages TypeScript, Go, PHP, JavaScript, Python. Synced 2026-12-17.">
+<img src="assets/activity-github.svg" width="100%" alt="GitHub activity on github.com: 39 own repositories (26 private), 710 contributions in the past year over 57 active days, longest streak 7 days; languages TypeScript, Go, Python, PHP, JavaScript. Synced 2026-12-17.">
 
 ## `~/projects`
 
 <p align="center">
-  <a href="https://github.com/Panahifarah/cloud-ops-skills"><img src="assets/projects/github-cloud-ops-skills.svg" width="420" alt="cloud-ops-skills: Safe Cloud Operations via MCP"></a>
-  <a href="https://github.com/Panahifarah/arvancloud-agent-skills"><img src="assets/projects/github-arvancloud-agent-skills.svg" width="420" alt="arvancloud-agent-skills: Unofficial AI agent skills for ArvanCloud (MCP)"></a>
-  <a href="https://github.com/Panahifarah/arcmd"><img src="assets/projects/github-arcmd.svg" width="420" alt="arcmd: 📝 Soothing pastel theme for ArcMD"></a>
-  <a href="https://github.com/Panahifarah/prx"><img src="assets/projects/github-prx.svg" width="420" alt="prx: Safe proxy routing manager for Linux"></a>
-  <a href="https://github.com/Panahifarah/archive-utils"><img src="assets/projects/github-archive-utils.svg" width="420" alt="archive-utils: Safe, simple, universal archive management tools."></a>
-  <a href="https://github.com/Panahifarah/lazyntfy"><img src="assets/projects/github-lazyntfy.svg" width="420" alt="lazyntfy: Lazy terminal client for ntfy"></a>
-  <a href="https://github.com/Panahifarah/parchlinux-cloud"><img src="assets/projects/github-parchlinux-cloud.svg" width="420" alt="parchlinux-cloud: Cloud Images of Parch Linux"></a>
+  <a href="https://github.com/Panahifarah/cloud-ops-skills"><img src="assets/projects/github-cloud-ops-skills.svg" width="420" alt="cloud-ops-skills: Skills that let AI coding agents manage cloud infrastructure through MCP, with approval before every change"></a>
+  <a href="https://github.com/Panahifarah/arvancloud-agent-skills"><img src="assets/projects/github-arvancloud-agent-skills.svg" width="420" alt="arvancloud-agent-skills: Unofficial skills that teach AI coding agents to work safely with ArvanCloud through its MCP server"></a>
+  <a href="https://github.com/Panahifarah/arcmd"><img src="assets/projects/github-arcmd.svg" width="420" alt="arcmd: Catppuccin theme for the ArcMD Markdown editor, in every flavor and accent color"></a>
+  <a href="https://github.com/Panahifarah/prx"><img src="assets/projects/github-prx.svg" width="420" alt="prx: Proxy routing manager for Linux that keeps your open SSH sessions and inbound connections working"></a>
+  <a href="https://github.com/Panahifarah/archive-utils"><img src="assets/projects/github-archive-utils.svg" width="420" alt="archive-utils: Two small Linux command-line tools, x and c, that extract and create archives of any common format safely"></a>
+  <a href="https://github.com/Panahifarah/lazyntfy"><img src="assets/projects/github-lazyntfy.svg" width="420" alt="lazyntfy: Terminal client for ntfy in the style of lazygit: follow topics, read and search messages, and publish"></a>
+  <a href="https://github.com/Panahifarah/parchlinux-cloud"><img src="assets/projects/github-parchlinux-cloud.svg" width="420" alt="parchlinux-cloud: Builds Parch Linux cloud images for QEMU/KVM, with cloud-init and Terraform"></a>
 </p>
 
 ## `~/contact`
