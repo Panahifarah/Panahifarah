@@ -21,7 +21,7 @@ DevOps Engineer with a software engineering background, building resilient infra
 
 ## `~/activity`
 
-<img src="assets/activity-github.svg" width="100%" alt="GitHub activity on github.com: 31 own repositories (21 private), 589 contributions in the past year over 54 active days, longest streak 7 days; languages TypeScript, Go, PHP, JavaScript, Python. Synced 2026-12-17.">
+<img src="assets/activity-github.svg" width="100%" alt="GitHub activity on github.com: 32 own repositories (22 private), 593 contributions in the past year over 54 active days, longest streak 7 days; languages TypeScript, Go, PHP, JavaScript, Python. Synced 2026-12-17.">
 
 ## `~/projects`
 
