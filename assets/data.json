@@ -1,10 +1,10 @@
 {
-  "synced": "2026-12-17",
+  "synced": "2026-12-18",
   "public": {
     "created": "2019-12-06",
     "ownRepos": 12,
     "stars": 5,
-    "followers": 12,
+    "followers": 15,
     "languages": {
       "Shell": 28112,
       "Rust": 181934,
@@ -181,7 +181,7 @@
       "Sass": 449,
       "Dockerfile": 6410,
       "Makefile": 11751,
-      "TypeScript": 2259619,
+      "TypeScript": 2259029,
       "Shell": 249453,
       "Lua": 32949,
       "QML": 318917,
