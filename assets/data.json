@@ -1,10 +1,10 @@
 {
-  "synced": "2026-12-19",
+  "synced": "2026-12-20",
   "public": {
     "created": "2019-12-06",
     "ownRepos": 12,
-    "stars": 5,
-    "followers": 16,
+    "stars": 6,
+    "followers": 21,
     "languages": {
       "Shell": 28112,
       "Rust": 181934,
@@ -78,7 +78,7 @@
       "2026-12-16": 25,
       "2026-12-17": 103,
       "2026-12-18": 1,
-      "2026-12-19": 2
+      "2026-12-19": 12
     },
     "featured": [
       {
@@ -99,7 +99,7 @@
         "url": "https://github.com/Panahifarah/arvancloud-agent-skills",
         "description": "Unofficial skills that teach AI coding agents to work safely with ArvanCloud through its MCP server",
         "language": null,
-        "stars": 1,
+        "stars": 2,
         "forks": 0,
         "updated": "2026-12-17",
         "release": "v0.1.0",
