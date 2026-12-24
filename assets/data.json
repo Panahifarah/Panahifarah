@@ -1,15 +1,15 @@
 {
-  "synced": "2026-12-23",
+  "synced": "2026-12-24",
   "public": {
     "created": "2019-12-06",
     "ownRepos": 13,
-    "stars": 13,
-    "followers": 27,
+    "stars": 15,
+    "followers": 29,
     "languages": {
-      "TypeScript": 1728432,
-      "JavaScript": 131143,
+      "TypeScript": 1781947,
+      "JavaScript": 134559,
       "HTML": 1936,
-      "CSS": 57603,
+      "CSS": 59146,
       "Shell": 28112,
       "Rust": 181934,
       "Dockerfile": 5893,
@@ -82,7 +82,8 @@
       "2026-12-20": 60,
       "2026-12-21": 15,
       "2026-12-22": 73,
-      "2026-12-23": 19
+      "2026-12-23": 38,
+      "2026-12-24": 3
     },
     "featured": [
       {
@@ -91,7 +92,7 @@
         "url": "https://github.com/Panahifarah/cloud-ops-skills",
         "description": "Skills that let AI coding agents manage cloud infrastructure through MCP, with approval before every change",
         "language": null,
-        "stars": 4,
+        "stars": 5,
         "forks": 0,
         "updated": "2026-12-17",
         "release": "v0.1.0",
